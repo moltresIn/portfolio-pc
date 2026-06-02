@@ -14,10 +14,10 @@ import ErrorBoundary from './ErrorBoundary';
 import './RetroDesktop.css';
 
 const WALLPAPERS = [
-  { label: 'Default',  value: '/assets/bg.jpg' },
-  { label: 'Navy',     value: null, color: '#001433' },
-  { label: 'Midnight', value: null, color: '#0a0a1a' },
-  { label: 'Teal',     value: null, color: '#002233' },
+  { label: 'Clouds',   value: '/assets/bg.jpg' },
+  { label: 'Teal',     value: null, color: '#008080' },
+  { label: 'Desktop',  value: null, color: '#3a6ea5' },
+  { label: 'Silver',   value: null, color: '#c0c0c0' },
 ];
 
 const WINDOW_CONFIG = {
