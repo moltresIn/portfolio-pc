@@ -1,4 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
+import {
+  IconUser,
+  IconFolder,
+  IconDocument,
+  IconMail,
+  IconMsDos,
+  IconSnake,
+  IconNotepad,
+  IconShutdown,
+  IconSpeaker,
+  IconNetwork,
+  IconComputer,
+  IconChevronLeft,
+  IconChevronRight,
+} from '../icons/Win98Icons';
 import './Taskbar.css';
 
 const audioCtx = () => new (window.AudioContext || window.webkitAudioContext)();
@@ -29,10 +44,9 @@ const playVolumeSound = (volume, prevVolume) => {
 
 const playNetworkSound = () => playTone(880, 1100, 0.12, 0.08);
 
-const VOLUME_ICONS = ['🔇', '🔈', '🔉', '🔊'];
-const getVolumeIcon = (v) => v === 0 ? VOLUME_ICONS[0] : v < 34 ? VOLUME_ICONS[1] : v < 67 ? VOLUME_ICONS[2] : VOLUME_ICONS[3];
+const getVolumeLevel = (v) => (v === 0 ? 0 : v < 34 ? 1 : v < 67 ? 2 : 3);
 
-const DAYS   = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const DAYS   = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 const buildCalendar = (year, month) => {
@@ -114,28 +128,88 @@ const Taskbar = ({ windows, onWindowClick, onStartClick, onOpenApp }) => {
     <div className="taskbar">
       {/* ── Start ── */}
       <div className="start-menu-container" ref={startRef}>
-        <button className="start-button" onClick={() => setStartMenuOpen(s => !s)}>
-          <span className="start-logo">⊞</span>
-          <span>Start</span>
+        <button
+          className={`start-button ${startMenuOpen ? 'open' : ''}`}
+          onClick={() => setStartMenuOpen(s => !s)}
+        >
+          <span className="start-logo" aria-hidden="true">
+            <svg viewBox="0 0 16 16" className="start-flag">
+              <rect x="1" y="1" width="6.5" height="6.5" fill="#f14321" />
+              <rect x="8.5" y="1" width="6.5" height="6.5" fill="#05a6f1" />
+              <rect x="1" y="8.5" width="6.5" height="6.5" fill="#80c10a" />
+              <rect x="8.5" y="8.5" width="6.5" height="6.5" fill="#fcb712" />
+            </svg>
+          </span>
+          <span className="start-label">Start</span>
         </button>
 
         {startMenuOpen && (
           <div className="start-menu">
-            <div className="start-menu-header">
-              <div className="start-menu-title">PORTFOLIO OS 98</div>
-              <div className="start-menu-subtitle">Kishor Arjunan</div>
+            <div className="start-menu-sidebar" aria-hidden="true">
+              <span className="start-menu-brand">Windows 98</span>
             </div>
             <div className="start-menu-items">
-              <div className="start-menu-item" onClick={() => { onStartClick(); setStartMenuOpen(false); }}>👤 About Me</div>
-              <div className="start-menu-item" onClick={() => { onOpenApp('projects'); setStartMenuOpen(false); }}>📁 Projects</div>
-              <div className="start-menu-item" onClick={() => { onOpenApp('skills'); setStartMenuOpen(false); }}>📄 Skills</div>
-              <div className="start-menu-item" onClick={() => { onOpenApp('contact'); setStartMenuOpen(false); }}>📧 Contact</div>
+              <div
+                className="start-menu-item"
+                onClick={() => { onStartClick(); setStartMenuOpen(false); }}
+              >
+                <span className="start-menu-icon"><IconUser size={24} /></span>
+                <span><u>A</u>bout Me</span>
+              </div>
+              <div
+                className="start-menu-item"
+                onClick={() => { onOpenApp('projects'); setStartMenuOpen(false); }}
+              >
+                <span className="start-menu-icon"><IconFolder size={24} /></span>
+                <span><u>P</u>rojects</span>
+              </div>
+              <div
+                className="start-menu-item"
+                onClick={() => { onOpenApp('skills'); setStartMenuOpen(false); }}
+              >
+                <span className="start-menu-icon"><IconDocument size={24} /></span>
+                <span><u>S</u>kills</span>
+              </div>
+              <div
+                className="start-menu-item"
+                onClick={() => { onOpenApp('contact'); setStartMenuOpen(false); }}
+              >
+                <span className="start-menu-icon"><IconMail size={24} /></span>
+                <span><u>C</u>ontact</span>
+              </div>
               <div className="start-menu-separator" />
-              <div className="start-menu-item" onClick={() => { onOpenApp('terminal'); setStartMenuOpen(false); }}>💻 Terminal</div>
-              <div className="start-menu-item" onClick={() => { onOpenApp('notepad'); setStartMenuOpen(false); }}>📝 Notepad</div>
-              <div className="start-menu-item" onClick={() => { onOpenApp('snake'); setStartMenuOpen(false); }}>🐍 Snake</div>
+              <div
+                className="start-menu-item"
+                onClick={() => { onOpenApp('terminal'); setStartMenuOpen(false); }}
+              >
+                <span className="start-menu-icon"><IconMsDos size={24} /></span>
+                <span><u>M</u>S-DOS Prompt</span>
+              </div>
+              <div
+                className="start-menu-item"
+                onClick={() => { onOpenApp('notepad'); setStartMenuOpen(false); }}
+              >
+                <span className="start-menu-icon"><IconNotepad size={24} /></span>
+                <span><u>N</u>otepad</span>
+              </div>
+              <div
+                className="start-menu-item"
+                onClick={() => { onOpenApp('snake'); setStartMenuOpen(false); }}
+              >
+                <span className="start-menu-icon"><IconSnake size={24} /></span>
+                <span>Sna<u>k</u>e</span>
+              </div>
               <div className="start-menu-separator" />
-              <div className="start-menu-item" onClick={() => setStartMenuOpen(false)}>✖ Close Menu</div>
+              <div className="start-menu-credit" title="Unofficial tribute">
+                Thanks, Windows 98 — for the inspiration
+              </div>
+              <div
+                className="start-menu-item"
+                onClick={() => setStartMenuOpen(false)}
+              >
+                <span className="start-menu-icon"><IconShutdown size={24} /></span>
+                <span>Sh<u>u</u>t Down...</span>
+              </div>
             </div>
           </div>
         )}
@@ -161,49 +235,97 @@ const Taskbar = ({ windows, onWindowClick, onStartClick, onOpenApp }) => {
           {/* Volume */}
           <div className="volume-container" ref={volumeRef} onWheel={handleScroll}>
             <span className="tray-icon" title={`Volume: ${volume}%`} onClick={() => setShowVolume(v => !v)}>
-              {getVolumeIcon(volume)}
+              <IconSpeaker
+                size={16}
+                muted={volume === 0}
+                level={getVolumeLevel(volume)}
+              />
             </span>
             {showVolume && (
               <div className="volume-popup">
-                <div className="volume-label">{volume}%</div>
-                <div className="volume-slider-wrap">
-                  <input
-                    type="range" min="0" max="100" value={volume}
-                    onChange={(e) => handleVolumeChange(Number(e.target.value))}
-                    className="volume-slider"
-                    orient="vertical"
-                  />
+                <div className="volume-caption">Volume</div>
+                <div className="volume-body">
+                  <div className="volume-label">{volume}</div>
+                  <div className="volume-slider-wrap">
+                    <input
+                      type="range" min="0" max="100" value={volume}
+                      onChange={(e) => handleVolumeChange(Number(e.target.value))}
+                      className="volume-slider"
+                      orient="vertical"
+                      aria-label="Volume"
+                    />
+                  </div>
+                  <label className="volume-mute">
+                    <input
+                      type="checkbox"
+                      checked={volume === 0}
+                      onChange={handleMuteToggle}
+                    />
+                    Mute
+                  </label>
                 </div>
-                <button className="volume-mute-btn" onClick={handleMuteToggle}>
-                  {volume === 0 ? '🔊 Unmute' : '🔇 Mute'}
-                </button>
               </div>
             )}
           </div>
 
           {/* Network */}
           <div className="tray-popup-container" ref={networkRef}>
-            <span className="tray-icon" title="Network" onClick={handleNetworkClick}>📡</span>
+            <span className="tray-icon" title="Network" onClick={handleNetworkClick}>
+              <IconNetwork size={16} />
+            </span>
             {showNetwork && (
               <div className="tray-popup network-popup">
-                <div className="tray-popup-title">Network Status</div>
-                <div className="network-row">
-                  <span className="network-dot connected" />
-                  <span>Internet</span>
-                  <span className="network-status">Connected</span>
-                </div>
-                <div className="network-row">
-                  <span className="network-dot connected" />
-                  <span>Wi-Fi</span>
-                  <span className="network-status">akishor.com</span>
-                </div>
-                <div className="network-row">
-                  <span className="network-dot" />
-                  <span>VPN</span>
-                  <span className="network-status off">Off</span>
-                </div>
-                <div className="network-ping">
-                  Ping: {Math.floor(Math.random() * 20) + 4}ms
+                <div className="network-caption">Local Area Connection</div>
+                <div className="network-body">
+                  <div className="network-status-line">
+                    <span className="network-status-icon" aria-hidden="true">
+                      <IconComputer size={32} />
+                    </span>
+                    <div>
+                      <div className="network-status-title">Status</div>
+                      <div className="network-status-value">Connected</div>
+                    </div>
+                  </div>
+
+                  <div className="network-details">
+                    <div className="network-row">
+                      <span>Connection</span>
+                      <span className="network-value">Ethernet</span>
+                    </div>
+                    <div className="network-row">
+                      <span>SSID</span>
+                      <span className="network-value">akishor.com</span>
+                    </div>
+                    <div className="network-row">
+                      <span>Speed</span>
+                      <span className="network-value">100.0 Mbps</span>
+                    </div>
+                    <div className="network-row">
+                      <span>Signal</span>
+                      <span className="network-value">Excellent</span>
+                    </div>
+                    <div className="network-row">
+                      <span>Duration</span>
+                      <span className="network-value">00:42:17</span>
+                    </div>
+                    <div className="network-row">
+                      <span>Sent</span>
+                      <span className="network-value">12,480 KB</span>
+                    </div>
+                    <div className="network-row">
+                      <span>Received</span>
+                      <span className="network-value">84,192 KB</span>
+                    </div>
+                  </div>
+
+                  <div className="network-actions">
+                    <button type="button" className="win98-btn" onClick={() => setShowNetwork(false)}>
+                      Disconnect
+                    </button>
+                    <button type="button" className="win98-btn" onClick={() => setShowNetwork(false)}>
+                      Close
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
@@ -220,22 +342,36 @@ const Taskbar = ({ windows, onWindowClick, onStartClick, onOpenApp }) => {
 
           {showClock && (
             <div className="tray-popup calendar-popup">
+              <div className="calendar-caption">Date/Time Properties</div>
               <div className="calendar-today">{formatDate(today)}</div>
-              <div className="calendar-time">{time.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}</div>
-
-              <div className="calendar-nav">
-                <button className="cal-nav-btn" onClick={prevMonth}>◀</button>
-                <span className="cal-month-label">{MONTHS[calDate.month]} {calDate.year}</span>
-                <button className="cal-nav-btn" onClick={nextMonth}>▶</button>
+              <div className="calendar-time">
+                {time.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true })}
               </div>
 
-              <div className="calendar-grid">
-                {DAYS.map(d => <div key={d} className="cal-day-header">{d}</div>)}
-                {cells.map((d, i) => (
-                  <div key={i} className={`cal-cell ${d === null ? 'empty' : ''} ${d && isToday(d) ? 'today' : ''}`}>
-                    {d}
-                  </div>
-                ))}
+              <div className="calendar-panel">
+                <div className="calendar-nav">
+                  <button type="button" className="cal-nav-btn" onClick={prevMonth} aria-label="Previous month">
+                    <IconChevronLeft size={10} />
+                  </button>
+                  <span className="cal-month-label">{MONTHS[calDate.month]} {calDate.year}</span>
+                  <button type="button" className="cal-nav-btn" onClick={nextMonth} aria-label="Next month">
+                    <IconChevronRight size={10} />
+                  </button>
+                </div>
+
+                <div className="calendar-grid">
+                  {DAYS.map((d, i) => (
+                    <div key={`h-${i}`} className="cal-day-header">{d}</div>
+                  ))}
+                  {cells.map((d, i) => (
+                    <div
+                      key={i}
+                      className={`cal-cell ${d === null ? 'empty' : ''} ${d && isToday(d) ? 'today' : ''}`}
+                    >
+                      {d}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           )}
