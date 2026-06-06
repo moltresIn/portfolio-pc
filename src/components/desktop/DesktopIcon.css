@@ -1,14 +1,16 @@
 .desktop-icon {
-  position: absolute;
-  width: 80px;
+  position: relative;
+  width: var(--icon-cell-w);
   display: flex;
   flex-direction: column;
   align-items: center;
   cursor: pointer;
-  padding: 8px;
-  border-radius: 4px;
-  transition: background 0.2s;
+  padding: 6px 4px;
+  border-radius: 0;
+  transition: background 0.1s;
   user-select: none;
+  flex-shrink: 0;
+  touch-action: manipulation;
 }
 
 .desktop-icon:hover {
@@ -20,19 +22,29 @@
 }
 
 .icon-image {
-  font-size: 42px;
-  margin-bottom: 6px;
-  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.45));
-  transition: transform 0.2s;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.35));
+  transition: none;
+  image-rendering: pixelated;
+}
+
+.icon-image svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
 }
 
 .desktop-icon:hover .icon-image {
-  transform: scale(1.1);
+  transform: none;
 }
 
 .icon-label {
   font-family: 'VT323', monospace;
-  font-size: 18px;
+  font-size: var(--icon-label);
   color: #fff;
   text-align: center;
   text-shadow:
@@ -41,5 +53,6 @@
     1px -1px 0 #000,
     -1px 1px 0 #000;
   word-wrap: break-word;
-  max-width: 80px;
+  max-width: 100%;
+  line-height: 1.15;
 }

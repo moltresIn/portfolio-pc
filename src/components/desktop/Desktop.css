@@ -1,54 +1,100 @@
 .desktop {
   width: 100%;
-  height: calc(100vh - 48px);
+  height: calc(100% - var(--taskbar-h));
   position: relative;
   background: transparent;
+  overflow: hidden;
 }
 
 .desktop-icons {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  display: flex;
+  flex-direction: var(--icons-dir);
+  flex-wrap: var(--icons-wrap);
+  align-content: flex-start;
+  align-items: flex-start;
+  gap: var(--icon-gap-y) 4px;
+  padding: var(--icon-pad);
+  max-height: var(--icons-max-h);
+  overflow: auto;
+  box-sizing: border-box;
 }
 
 .context-menu {
   position: fixed;
-  background: var(--navy-panel);
-  border: 1px solid var(--neon);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.25), 2px 2px 0 rgba(0,0,0,0.5);
+  background: #c0c0c0;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow: 1px 1px 0 #000, inset -1px -1px 0 #808080;
   list-style: none;
   margin: 0;
-  padding: 4px;
-  min-width: 190px;
+  padding: 2px;
+  min-width: min(180px, 70vw);
+  max-width: 92vw;
   z-index: 99999;
-  font-family: 'VT323', monospace;
-  font-size: 20px;
+  font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Tahoma, sans-serif;
+  font-size: 11px;
+  color: #000;
 }
 
 .context-menu-item {
-  padding: 7px 16px;
+  padding: 4px 16px 4px 6px;
   cursor: pointer;
-  color: var(--text-mid);
+  color: #000;
   white-space: nowrap;
-  transition: all 0.1s;
+  transition: none;
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.context-menu-label {
+  flex: 1;
+}
+
+.context-menu-chevron {
+  margin-left: auto;
+  display: inline-flex;
+}
+
+.context-menu-item:hover .context-menu-chevron path {
+  fill: #fff;
 }
 
 .context-menu-item:hover {
-  background: rgba(0, 212, 255, 0.15);
-  color: var(--neon);
-  text-shadow: 0 0 8px var(--neon);
+  background: #000080;
+  color: #fff;
+  text-shadow: none;
 }
 
 .context-menu-item.active {
-  color: var(--neon);
-  text-shadow: 0 0 6px var(--neon);
+  color: #000;
+  text-shadow: none;
+  font-weight: 700;
+}
+
+.context-menu-item:hover.active {
+  color: #fff;
+}
+
+.context-menu-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .context-menu-separator {
-  height: 1px;
-  background: rgba(0, 212, 255, 0.2);
-  margin: 4px 8px;
+  height: 0;
+  margin: 3px 2px;
+  border: none;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #fff;
+  background: transparent;
 }
 
 .context-menu-item--arrow {
@@ -58,13 +104,25 @@
 .context-submenu {
   position: absolute;
   left: 100%;
-  top: 0;
-  background: var(--navy-panel);
-  border: 1px solid var(--neon);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.25);
+  top: -2px;
+  background: #c0c0c0;
+  border-top: 2px solid #fff;
+  border-left: 2px solid #fff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow: 1px 1px 0 #000;
   list-style: none;
   margin: 0;
-  padding: 4px;
-  min-width: 150px;
+  padding: 2px;
+  min-width: 120px;
+  max-width: 80vw;
   z-index: 100000;
+}
+
+@media (max-width: 640px) {
+  .context-submenu {
+    left: auto;
+    right: 0;
+    top: 100%;
+  }
 }

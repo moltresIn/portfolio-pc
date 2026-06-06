@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './DesktopIcon.css';
 
-const DesktopIcon = ({ label, icon, onDoubleClick, style }) => {
+const DesktopIcon = ({ label, icon, onDoubleClick }) => {
   const [selected, setSelected] = useState(false);
   const containerRef = useRef(null);
 
@@ -24,7 +24,6 @@ const DesktopIcon = ({ label, icon, onDoubleClick, style }) => {
         setSelected(false);
         onDoubleClick();
       }}
-      style={style}
     >
       <div className="icon-image">{icon}</div>
       <div className="icon-label">{label}</div>
