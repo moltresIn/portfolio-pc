@@ -12,10 +12,10 @@ const NEOFETCH = [
   '  kishor@portfolio-os',
   '  ─────────────────────────',
   '  OS:       Portfolio OS 98',
-  '  Role:     Senior Software Engineer',
-  '  Company:  Aracreate India',
+  '  Role:     Software Engineer',
+  '  Company:  araCreate India',
   '  Location: Erode, Tamil Nadu, India',
-  '  Stack:    React · Node.js · Docker · K8s',
+  '  Stack:    React · Next.js · Node.js · Python',
   '  Shell:    cmd.exe v2.1.98',
   '  Website:  https://akishor.com',
 ];
@@ -43,6 +43,7 @@ const Terminal = ({ onCommand }) => {
   const [history, setHistory] = useState([
     { type: 'output', text: 'Portfolio OS [Version 2.1.98]' },
     { type: 'output', text: '(c) 2026 Kishor Arjunan. All rights reserved.' },
+    { type: 'output', text: 'Inspired by Windows 98 — thank you for the nostalgia.' },
     { type: 'output', text: '' },
     { type: 'output', text: 'Type "help" for available commands.' },
     { type: 'output', text: '' },
@@ -76,8 +77,8 @@ const Terminal = ({ onCommand }) => {
       case 'whoami':
         output = push(
           'User:     Kishor Arjunan',
-          'Role:     Senior Software Engineer',
-          'Company:  Aracreate India',
+          'Role:     Software Engineer',
+          'Company:  araCreate India',
           'Location: Erode, Tamil Nadu, India',
           'Email:    akishor2001@gmail.com',
           'GitHub:   github.com/moltresIn',

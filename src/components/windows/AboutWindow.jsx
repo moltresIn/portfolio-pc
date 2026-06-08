@@ -1,63 +1,196 @@
-import React from 'react';
+import React, { useState } from 'react';
+import {
+  IconUser,
+  IconComputer,
+  IconGithub,
+  IconLinkedIn,
+  IconMail,
+  IconFolder,
+  IconDocument,
+  IconGlobe,
+} from '../icons/Win98Icons';
 import './AboutWindow.css';
 
+const TABS = [
+  { id: 'me', label: 'Me' },
+  { id: 'now', label: 'Now' },
+  { id: 'how', label: 'How I work' },
+  { id: 'elsewhere', label: 'Elsewhere' },
+];
+
 const AboutWindow = () => {
+  const [tab, setTab] = useState('me');
+
   return (
     <div className="about-window">
-      <div className="about-header">
-        <div className="about-avatar">👨‍💻</div>
-        <div className="about-title">
-          <h1>Kishor Arjunan</h1>
-          <h2>Senior Software Engineer</h2>
+      <div className="about-hero">
+        <div className="about-hero-icon"><IconUser size={40} /></div>
+        <div className="about-hero-text">
+          <div className="about-hero-name">Kishor Arjunan</div>
+          <div className="about-hero-meta">Software Engineer · araCreate India</div>
         </div>
       </div>
 
-      <div className="about-section">
-        <h3>Bio</h3>
-        <p>
-          Senior Software Engineer based in Erode, Tamil Nadu, India. Currently leading technical 
-          operations at Aracreate India, with hands-on responsibility for software architecture, 
-          system design, and end-to-end development workflows. Specialises in building scalable, 
-          high-performance applications with a strong focus on clean architecture and modern 
-          development practices.
-        </p>
+      <div className="about-tabs" role="tablist">
+        {TABS.map(t => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === t.id}
+            className={`about-tab ${tab === t.id ? 'active' : ''}`}
+            onClick={() => setTab(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
       </div>
 
-      <div className="about-section">
-        <h3>Contact</h3>
-        <ul className="expertise-list">
-          <li>💻 <a href="https://github.com/moltresIn" target="_blank" rel="noopener noreferrer">github.com/moltresIn</a></li>
-          <li>📧 <a href="mailto:kishor@aracreate.group">kishor@aracreate.group</a></li>
-          <li>🔗 <a href="https://linkedin.com/in/kishor-arjunan" target="_blank" rel="noopener noreferrer">linkedin.com/in/kishor-arjunan</a></li>
-        </ul>
-      </div>
+      <div className="about-panel" role="tabpanel">
+        {tab === 'me' && (
+          <div className="about-panel-inner">
+            <p className="about-lead">
+              I build scalable web and cloud software — the kind that has to stay fast,
+              clear, and maintainable when real users show up.
+            </p>
+            <div className="about-facts">
+              <div className="about-fact">
+                <span className="about-fact-k">Based in</span>
+                <span className="about-fact-v">Erode, Tamil Nadu, India</span>
+              </div>
+              <div className="about-fact">
+                <span className="about-fact-k">Role</span>
+                <span className="about-fact-v">Software Engineer @ araCreate India</span>
+              </div>
+              <div className="about-fact">
+                <span className="about-fact-k">Focus</span>
+                <span className="about-fact-v">Scalable web &amp; cloud solutions</span>
+              </div>
+              <div className="about-fact">
+                <span className="about-fact-k">Usually in</span>
+                <span className="about-fact-v">React, Next.js, Node.js, Python, AWS / GCP</span>
+              </div>
+            </div>
+            <p className="about-hint">
+              Want the build log? Open <strong>Projects</strong>. Want the toolkit? Open{' '}
+              <strong>Skills.txt</strong>.
+            </p>
+          </div>
+        )}
 
-      <div className="about-section">
-        <h3>Core Skills</h3>
-        <ul className="expertise-list">
-          <li>Frontend: React, React Native, Hooks, Redux/Zustand, Tailwind, UI/UX optimization</li>
-          <li>Backend: Node.js, Express.js, REST APIs, Authentication</li>
-          <li>Database: MongoDB, MySQL</li>
-          <li>Real-Time: WebSockets (Socket.io), Server-Sent Events</li>
-          <li>DevOps & Cloud: Docker, Kubernetes, CI/CD, Nginx, cloud-agnostic deployments</li>
-          <li>Architecture: Modular/Micro-Frontends, Serverless, Clean Code principles</li>
-        </ul>
-      </div>
+        {tab === 'now' && (
+          <div className="about-panel-inner">
+            <div className="about-now-card about-now-card--primary">
+              <div className="about-now-label">
+                <IconComputer size={16} /> Working at
+              </div>
+              <p>
+                <strong>araCreate India</strong> (araCreate Group) — Engineering services
+                across product and systems work. On the clock since Aug 2025, based in Erode.
+              </p>
+            </div>
+            <div className="about-now-card">
+              <div className="about-now-label">Day to day</div>
+              <p>
+                Full-stack delivery, system design, and keeping architecture clean enough
+                that the next change does not become a rewrite. Hands-on from APIs to UI
+                when the problem needs both.
+              </p>
+            </div>
+            <div className="about-now-card">
+              <div className="about-now-label">
+                <IconGlobe size={16} /> On the side
+              </div>
+              <p>
+                Shipping tools like <strong>DNS Lens</strong> — real-time DNS propagation
+                checks across global resolvers — and other experiments that scratch a real itch.
+              </p>
+            </div>
+            <div className="about-status-pill">
+              <span className="about-status-dot" />
+              Open to collaboration &amp; interesting problems
+            </div>
+          </div>
+        )}
 
-      <div className="about-section">
-        <h3>Key Experience & Achievements</h3>
-        <ul className="expertise-list">
-          <li>Built an AI-driven real-time people detection system with a React frontend and optimized backend, delivering live analytics</li>
-          <li>Developed a social media platform (React Native, Node.js, MySQL) supporting 5,000+ users, improving API response times by ~40%</li>
-          <li>Implemented micro-frontend architecture to improve scalability and independent feature development</li>
-          <li>Designed real-time messaging and secure authentication systems for production environments</li>
-        </ul>
+        {tab === 'how' && (
+          <div className="about-panel-inner">
+            <ul className="about-principles">
+              <li>
+                <IconComputer size={20} />
+                <div>
+                  <strong>Performance with intent</strong>
+                  <span>Optimize what users feel — latency, reliability, and recovery — not vanity metrics.</span>
+                </div>
+              </li>
+              <li>
+                <IconFolder size={20} />
+                <div>
+                  <strong>Architecture that ships</strong>
+                  <span>Modular systems, clean boundaries, and patterns only when the problem earns them.</span>
+                </div>
+              </li>
+              <li>
+                <IconDocument size={20} />
+                <div>
+                  <strong>Full-stack ownership</strong>
+                  <span>Comfortable across frontend, backend, data, and the deploy path that ties them together.</span>
+                </div>
+              </li>
+            </ul>
+            <p className="about-hint">
+              Earlier stops include full-stack work at Skypler AI and cohyve — useful scars,
+              not a highlight reel.
+            </p>
+          </div>
+        )}
+
+        {tab === 'elsewhere' && (
+          <div className="about-panel-inner">
+            <div className="about-links">
+              <a className="about-link" href="https://linkedin.com/in/kishor-arjunan" target="_blank" rel="noopener noreferrer">
+                <IconLinkedIn size={24} />
+                <div>
+                  <strong>LinkedIn</strong>
+                  <span>linkedin.com/in/kishor-arjunan</span>
+                </div>
+              </a>
+              <a className="about-link" href="https://github.com/moltresIn" target="_blank" rel="noopener noreferrer">
+                <IconGithub size={24} />
+                <div>
+                  <strong>GitHub</strong>
+                  <span>github.com/moltresIn</span>
+                </div>
+              </a>
+              <a className="about-link" href="https://akishor.com/" target="_blank" rel="noopener noreferrer">
+                <IconGlobe size={24} />
+                <div>
+                  <strong>Website</strong>
+                  <span>akishor.com</span>
+                </div>
+              </a>
+              <a className="about-link" href="mailto:akishor2001@gmail.com">
+                <IconMail size={24} />
+                <div>
+                  <strong>Email</strong>
+                  <span>akishor2001@gmail.com</span>
+                </div>
+              </a>
+            </div>
+            <p className="about-hint">
+              Prefer the desktop form? Use <strong>Contact.app</strong>.
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="about-footer">
+        <p className="about-credit">
+          Thank you, Windows 98 — for the inspiration. This is an unofficial tribute, not affiliated with Microsoft.
+        </p>
         <div className="status-bar">
-          <span>Status: Available for opportunities</span>
-          <span>Version 2.1</span>
+          <span>araCreate India · Erode</span>
+          <span>About.exe</span>
         </div>
       </div>
     </div>

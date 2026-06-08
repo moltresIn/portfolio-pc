@@ -27,7 +27,7 @@ const Notepad = () => {
       <div className="notepad-menubar">
         <span className="notepad-menu-item" onClick={handleNew}>New</span>
         <span className="notepad-menu-item" onClick={handleSave}>Save</span>
-        <span className="notepad-status">{saved ? 'Saved' : '● Unsaved'}</span>
+        <span className="notepad-status">{saved ? 'Saved' : 'Unsaved*'}</span>
       </div>
       <textarea
         className="notepad-area"

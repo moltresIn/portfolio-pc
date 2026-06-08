@@ -22,95 +22,30 @@ const newFood = (snake) => {
 const INIT_SNAKE = [{ x: 10, y: 9 }, { x: 9, y: 9 }, { x: 8, y: 9 }];
 const INIT_DIR   = { x: 1, y: 0 };
 
-const draw = (ctx, snake, food, status) => {
-  ctx.fillStyle = '#000d1a';
+const draw = (ctx, snake, food) => {
+  ctx.fillStyle = '#000';
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(0, 212, 255, 0.04)';
-  for (let x = 0; x < COLS; x++) {
-    for (let y = 0; y < ROWS; y++) {
-      ctx.fillRect(x * CELL + CELL / 2 - 1, y * CELL + CELL / 2 - 1, 2, 2);
-    }
+  ctx.strokeStyle = '#003300';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= COLS; x++) {
+    ctx.beginPath();
+    ctx.moveTo(x * CELL + 0.5, 0);
+    ctx.lineTo(x * CELL + 0.5, H);
+    ctx.stroke();
+  }
+  for (let y = 0; y <= ROWS; y++) {
+    ctx.beginPath();
+    ctx.moveTo(0, y * CELL + 0.5);
+    ctx.lineTo(W, y * CELL + 0.5);
+    ctx.stroke();
   }
 
-  const fx = food.x * CELL + CELL / 2;
-  const fy = food.y * CELL + CELL / 2;
-  const foodGlow = ctx.createRadialGradient(fx, fy, 1, fx, fy, CELL * 0.45);
-  foodGlow.addColorStop(0, '#ff6688');
-  foodGlow.addColorStop(1, 'rgba(255,68,102,0)');
-  ctx.fillStyle = foodGlow;
-  ctx.beginPath();
-  ctx.arc(fx, fy, CELL * 0.45, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = '#ff4466';
-  ctx.beginPath();
-  ctx.arc(fx, fy, CELL * 0.3, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fillStyle = '#c00';
+  ctx.fillRect(food.x * CELL + 3, food.y * CELL + 3, CELL - 6, CELL - 6);
 
-  if (snake.length === 0) return;
-  for (let i = snake.length - 1; i >= 0; i--) {
-    const seg = snake[i];
-    const t = i / (snake.length - 1 || 1);
-    const alpha = 1 - t * 0.55;
-    const r = Math.round(0   + t * 0);
-    const g = Math.round(136 - t * 60);
-    const b = Math.round(204 - t * 80);
-
-    const px = seg.x * CELL;
-    const py = seg.y * CELL;
-    const pad = 2;
-    const radius = (CELL / 2) - pad;
-
-    ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
-    ctx.beginPath();
-    ctx.roundRect(px + pad, py + pad, CELL - pad * 2, CELL - pad * 2, radius);
-    ctx.fill();
-    if (i > 0) {
-      ctx.fillStyle = `rgba(255,255,255,0.06)`;
-      ctx.beginPath();
-      ctx.roundRect(px + pad + 2, py + pad + 2, CELL - pad * 2 - 4, (CELL - pad * 2) * 0.4, 3);
-      ctx.fill();
-    }
-  }
-
-  const head = snake[0];
-  const hx = head.x * CELL;
-  const hy = head.y * CELL;
-  const pad = 1;
-
-  ctx.shadowColor = '#00d4ff';
-  ctx.shadowBlur = 12;
-  ctx.fillStyle = '#00d4ff';
-  ctx.beginPath();
-  ctx.roundRect(hx + pad, hy + pad, CELL - pad * 2, CELL - pad * 2, (CELL / 2) - pad);
-  ctx.fill();
-  ctx.shadowBlur = 0;
-
-  const dir = snake.length > 1
-    ? { x: snake[0].x - snake[1].x, y: snake[0].y - snake[1].y }
-    : INIT_DIR;
-
-  const cx = hx + CELL / 2;
-  const cy = hy + CELL / 2;
-  const eyeOffset = 4;
-  const eyeR = 2.5;
-
-  let eye1, eye2;
-  if (dir.x === 1)       { eye1 = { x: cx + 3, y: cy - eyeOffset }; eye2 = { x: cx + 3, y: cy + eyeOffset }; }
-  else if (dir.x === -1) { eye1 = { x: cx - 3, y: cy - eyeOffset }; eye2 = { x: cx - 3, y: cy + eyeOffset }; }
-  else if (dir.y === -1) { eye1 = { x: cx - eyeOffset, y: cy - 3 }; eye2 = { x: cx + eyeOffset, y: cy - 3 }; }
-  else                   { eye1 = { x: cx - eyeOffset, y: cy + 3 }; eye2 = { x: cx + eyeOffset, y: cy + 3 }; }
-
-  ctx.fillStyle = '#001a33';
-  [eye1, eye2].forEach(e => {
-    ctx.beginPath();
-    ctx.arc(e.x, e.y, eyeR, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  ctx.fillStyle = 'rgba(255,255,255,0.8)';
-  [eye1, eye2].forEach(e => {
-    ctx.beginPath();
-    ctx.arc(e.x - 0.8, e.y - 0.8, 1, 0, Math.PI * 2);
-    ctx.fill();
+  snake.forEach((seg, i) => {
+    ctx.fillStyle = i === 0 ? '#0f0' : '#0a0';
+    ctx.fillRect(seg.x * CELL + 1, seg.y * CELL + 1, CELL - 2, CELL - 2);
   });
 };
 
@@ -131,7 +66,7 @@ const SnakeGame = () => {
   const redraw = useCallback(() => {
     const ctx = canvasRef.current?.getContext('2d');
     if (!ctx) return;
-    draw(ctx, snakeRef.current, foodRef.current, statusRef.current);
+    draw(ctx, snakeRef.current, foodRef.current);
   }, []);
 
   const startInterval = useCallback(() => {
