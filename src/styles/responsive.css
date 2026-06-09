@@ -1,0 +1,202 @@
+/* ── Responsive scale: 10 steps from large → small ─────────────────────────
+   Breakpoints (max-width):
+   1) default ≥1920   2) 1919  3) 1600  4) 1440  5) 1280
+   6) 1024            7) 900   8) 768   9) 640  10) 480 / 360
+──────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --taskbar-h: 48px;
+  --icon-size: 32px;
+  --icon-label: 16px;
+  --icon-cell-w: 84px;
+  --icon-gap-y: 14px;
+  --icon-pad: 16px 12px;
+  --icons-dir: column;
+  --icons-wrap: wrap;
+  --icons-max-h: calc(100vh - var(--taskbar-h) - 8px);
+  --start-menu-w: 220px;
+  --start-sidebar-w: 28px;
+  --start-brand-fs: 18px;
+  --window-title-fs: 18px;
+  --window-btn: 24px;
+  --window-pad: 14px;
+  --window-content-fs: 18px;
+  --tray-clock-fs: 16px;
+  --taskbar-btn-h: 36px;
+  --taskbar-win-min: 120px;
+  --taskbar-win-max: 180px;
+  --popup-scale: 1;
+  --desktop-safe-bottom: var(--taskbar-h);
+  --crt-opacity: 1;
+  --scanline-opacity: 1;
+}
+
+/* 2 — large desktop */
+@media (max-width: 1919px) {
+  :root {
+    --icon-pad: 14px 10px;
+    --window-pad: 14px;
+  }
+}
+
+/* 3 — desktop */
+@media (max-width: 1600px) {
+  :root {
+    --taskbar-h: 46px;
+    --icon-cell-w: 80px;
+    --window-title-fs: 17px;
+    --window-content-fs: 17px;
+    --taskbar-win-max: 160px;
+  }
+}
+
+/* 4 — laptop large */
+@media (max-width: 1440px) {
+  :root {
+    --taskbar-h: 44px;
+    --icon-size: 30px;
+    --icon-label: 15px;
+    --icon-gap-y: 12px;
+    --window-pad: 12px;
+    --start-menu-w: 210px;
+  }
+}
+
+/* 5 — laptop */
+@media (max-width: 1280px) {
+  :root {
+    --taskbar-h: 42px;
+    --icon-cell-w: 76px;
+    --icon-size: 28px;
+    --window-title-fs: 16px;
+    --window-content-fs: 16px;
+    --window-btn: 22px;
+    --tray-clock-fs: 14px;
+    --taskbar-btn-h: 34px;
+    --taskbar-win-min: 100px;
+    --taskbar-win-max: 140px;
+    --crt-opacity: 0.85;
+  }
+}
+
+/* 6 — small laptop / tablet landscape */
+@media (max-width: 1024px) {
+  :root {
+    --taskbar-h: 42px;
+    --icon-size: 28px;
+    --icon-label: 14px;
+    --icon-cell-w: 72px;
+    --icon-pad: 12px 8px;
+    --start-menu-w: 200px;
+    --start-brand-fs: 16px;
+    --window-pad: 10px;
+    --window-content-fs: 15px;
+    --scanline-opacity: 0.65;
+  }
+}
+
+/* 7 — tablet */
+@media (max-width: 900px) {
+  :root {
+    --taskbar-h: 44px;
+    --icon-size: 28px;
+    --icon-cell-w: 70px;
+    --icon-gap-y: 10px;
+    --icons-dir: row;
+    --icons-wrap: wrap;
+    --icons-max-h: none;
+    --icon-pad: 10px 8px 8px;
+    --start-menu-w: min(220px, 70vw);
+    --taskbar-win-min: 72px;
+    --taskbar-win-max: 120px;
+    --tray-clock-fs: 13px;
+    --crt-opacity: 0.5;
+    --scanline-opacity: 0.4;
+  }
+}
+
+/* 8 — large phone / small tablet */
+@media (max-width: 768px) {
+  :root {
+    --taskbar-h: 46px;
+    --icon-size: 26px;
+    --icon-label: 13px;
+    --icon-cell-w: 68px;
+    --icon-gap-y: 8px;
+    --icon-pad: 8px 6px;
+    --start-menu-w: min(240px, 85vw);
+    --start-sidebar-w: 24px;
+    --start-brand-fs: 15px;
+    --window-title-fs: 15px;
+    --window-btn: 28px;
+    --window-pad: 10px;
+    --window-content-fs: 15px;
+    --taskbar-btn-h: 36px;
+    --taskbar-win-min: 56px;
+    --taskbar-win-max: 100px;
+    --tray-clock-fs: 12px;
+    --popup-scale: 0.95;
+    --crt-opacity: 0.25;
+    --scanline-opacity: 0.2;
+  }
+}
+
+/* 9 — phone */
+@media (max-width: 640px) {
+  :root {
+    --taskbar-h: 48px;
+    --icon-size: 24px;
+    --icon-label: 12px;
+    --icon-cell-w: 64px;
+    --icon-pad: 6px 4px;
+    --start-menu-w: min(260px, 92vw);
+    --window-title-fs: 14px;
+    --window-btn: 30px;
+    --window-pad: 8px;
+    --window-content-fs: 14px;
+    --taskbar-win-min: 48px;
+    --taskbar-win-max: 88px;
+    --tray-clock-fs: 11px;
+    --popup-scale: 0.92;
+    --crt-opacity: 0;
+    --scanline-opacity: 0;
+  }
+}
+
+/* 10a — small phone */
+@media (max-width: 480px) {
+  :root {
+    --taskbar-h: 50px;
+    --icon-size: 22px;
+    --icon-label: 11px;
+    --icon-cell-w: 58px;
+    --icon-gap-y: 6px;
+    --start-menu-w: 94vw;
+    --start-sidebar-w: 22px;
+    --start-brand-fs: 14px;
+    --window-title-fs: 13px;
+    --window-btn: 32px;
+    --window-pad: 8px;
+    --window-content-fs: 13px;
+    --taskbar-btn-h: 38px;
+    --taskbar-win-min: 40px;
+    --taskbar-win-max: 72px;
+    --tray-clock-fs: 10px;
+    --popup-scale: 0.9;
+  }
+}
+
+/* 10b — very small */
+@media (max-width: 360px) {
+  :root {
+    --taskbar-h: 52px;
+    --icon-size: 20px;
+    --icon-label: 10px;
+    --icon-cell-w: 52px;
+    --start-sidebar-w: 20px;
+    --start-brand-fs: 12px;
+    --window-title-fs: 12px;
+    --window-content-fs: 12px;
+    --taskbar-win-max: 64px;
+  }
+}

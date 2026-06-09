@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import BootSequence from './BootSequence';
 import Desktop from './desktop/Desktop';
 import Taskbar from './taskbar/Taskbar';
@@ -30,24 +30,53 @@ const WINDOW_CONFIG = {
   notepad:  { title: 'Notepad.exe',                    width: 520, height: 400 },
 };
 
+const readTaskbarHeight = () => {
+  if (typeof window === 'undefined') return 48;
+  const raw = getComputedStyle(document.documentElement).getPropertyValue('--taskbar-h');
+  const n = parseInt(raw, 10);
+  return Number.isFinite(n) ? n : 48;
+};
+
+const fitWindowBox = (cfg, index = 0) => {
+  const tb = readTaskbarHeight();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const pad = vw < 640 ? 4 : vw < 900 ? 8 : 12;
+  const maxW = Math.max(260, vw - pad * 2);
+  const maxH = Math.max(180, vh - tb - pad * 2);
+  const width = Math.min(cfg.width, maxW);
+  const height = Math.min(cfg.height, maxH);
+  const cascade = vw < 640 ? 0 : vw < 900 ? 12 : 30;
+  let x = Math.min(pad + index * cascade, Math.max(pad, vw - width - pad));
+  let y = Math.min(pad + 40 + index * cascade, Math.max(pad, vh - height - tb - pad));
+
+  // Phones: nearly full-screen app windows
+  if (vw <= 640) {
+    return { x: pad, y: pad, width: maxW, height: maxH };
+  }
+  if (vw <= 900) {
+    x = Math.min(x, Math.max(pad, vw - width - pad));
+    y = Math.min(y, Math.max(pad, vh - height - tb - pad));
+  }
+  return { x, y, width, height };
+};
+
 const RetroDesktop = () => {
   const [booting, setBooting] = useState(true);
   const [windows, setWindows] = useState([]);
   const [nextZIndex, setNextZIndex] = useState(100);
   const [wallpaper, setWallpaper] = useState(WALLPAPERS[0]);
 
-
   const openWindow = (type) => {
     const existing = windows.find(w => w.type === type);
     if (existing) { bringToFront(existing.id); return; }
     const cfg = WINDOW_CONFIG[type];
     if (!cfg) return;
+    const box = fitWindowBox(cfg, windows.length);
     setWindows(prev => [...prev, {
       id: Date.now(), type,
       title: cfg.title,
-      x: 100 + prev.length * 30,
-      y: 80  + prev.length * 30,
-      width: cfg.width, height: cfg.height,
+      ...box,
       minimized: false, zIndex: nextZIndex,
     }]);
     setNextZIndex(z => z + 1);
@@ -68,6 +97,33 @@ const RetroDesktop = () => {
 
   const updateWindowPosition = (id, x, y) =>
     setWindows(w => w.map(x2 => x2.id === id ? { ...x2, x, y } : x2));
+
+  const refitWindows = useCallback(() => {
+    setWindows(prev => prev.map((win, i) => {
+      const cfg = WINDOW_CONFIG[win.type] || { width: win.width, height: win.height };
+      const box = fitWindowBox(cfg, i);
+      return {
+        ...win,
+        width: box.width,
+        height: box.height,
+        x: Math.min(win.x, Math.max(0, window.innerWidth - box.width - 4)),
+        y: Math.min(win.y, Math.max(0, window.innerHeight - box.height - readTaskbarHeight() - 4)),
+      };
+    }));
+  }, []);
+
+  useEffect(() => {
+    let frame = 0;
+    const onResize = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(refitWindows);
+    };
+    window.addEventListener('resize', onResize);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [refitWindows]);
 
   const handleTerminalCommand = (cmd) => {
     const c = cmd.toLowerCase().trim();
