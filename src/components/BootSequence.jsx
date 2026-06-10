@@ -29,7 +29,7 @@ const POST_MEMORY = [
 const MEMORY_TARGET_KB = 65536;
 
 const BootSequence = ({ onComplete }) => {
-  const [stage, setStage] = useState(0); // 0=bios, 1=starting, 2=splash
+  const [stage, setStage] = useState(0); // 0=bios, 1=splash animation
   const [preCount, setPreCount] = useState(0);
   const [memoryKb, setMemoryKb] = useState(0);
   const [memoryDone, setMemoryDone] = useState(false);
@@ -37,7 +37,6 @@ const BootSequence = ({ onComplete }) => {
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
-  // Print pre-memory BIOS lines
   useEffect(() => {
     if (stage !== 0) return;
     if (preCount >= PRE_MEMORY.length) return;
@@ -45,7 +44,6 @@ const BootSequence = ({ onComplete }) => {
     return () => clearTimeout(t);
   }, [stage, preCount]);
 
-  // Animate memory counter
   useEffect(() => {
     if (stage !== 0 || preCount < PRE_MEMORY.length || memoryDone) return;
     const interval = setInterval(() => {
@@ -62,28 +60,20 @@ const BootSequence = ({ onComplete }) => {
     return () => clearInterval(interval);
   }, [stage, preCount, memoryDone]);
 
-  // Print remaining POST lines
   useEffect(() => {
     if (stage !== 0 || !memoryDone) return;
     if (postCount >= POST_MEMORY.length) {
-      const t = setTimeout(() => setStage(1), 700);
+      const t = setTimeout(() => setStage(1), 500);
       return () => clearTimeout(t);
     }
     const t = setTimeout(() => setPostCount(c => c + 1), 70);
     return () => clearTimeout(t);
   }, [stage, memoryDone, postCount]);
 
-  // Brief "Starting Windows 98..."
+  // Animated splash (no branding text), then desktop
   useEffect(() => {
     if (stage !== 1) return;
-    const t = setTimeout(() => setStage(2), 1200);
-    return () => clearTimeout(t);
-  }, [stage]);
-
-  // Splash, then hand off to desktop
-  useEffect(() => {
-    if (stage !== 2) return;
-    const t = setTimeout(() => onCompleteRef.current?.(), 3800);
+    const t = setTimeout(() => onCompleteRef.current?.(), 3200);
     return () => clearTimeout(t);
   }, [stage]);
 
@@ -95,15 +85,7 @@ const BootSequence = ({ onComplete }) => {
 
   if (stage === 1) {
     return (
-      <div className="boot-sequence boot-starting">
-        <div className="starting-text">Starting Windows 98...</div>
-      </div>
-    );
-  }
-
-  if (stage === 2) {
-    return (
-      <div className="boot-sequence boot-splash">
+      <div className="boot-sequence boot-splash" aria-label="Loading">
         <div className="splash-sky">
           <div className="splash-clouds" aria-hidden="true" />
           <div className="splash-center">
@@ -125,10 +107,6 @@ const BootSequence = ({ onComplete }) => {
                   <path fill="#fcb712" d="M44 46 L82 44 L82 78 L44 74 Z" />
                 </g>
               </svg>
-            </div>
-            <div className="splash-wordmark">
-              <div className="splash-microsoft">Microsoft</div>
-              <div className="splash-windows98">Windows 98</div>
             </div>
           </div>
           <div className="splash-progress" aria-hidden="true">
