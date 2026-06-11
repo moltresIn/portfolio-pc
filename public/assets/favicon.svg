@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <rect width="32" height="32" fill="#000080"/>
+  <g transform="rotate(-12 16 16)">
+    <path fill="#f14321" d="M4 7 L15 5.5 L15 15 L4 16 Z"/>
+    <path fill="#05a6f1" d="M17 5 L28 3 L28 14 L17 15 Z"/>
+    <path fill="#80c10a" d="M4 18 L15 17 L15 26.5 L4 25 Z"/>
+    <path fill="#fcb712" d="M17 17 L28 16 L28 28 L17 26.5 Z"/>
+  </g>
+</svg>
