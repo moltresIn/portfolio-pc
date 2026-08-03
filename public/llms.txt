@@ -1,0 +1,42 @@
+# Kishor Arjunan
+
+> Software Engineer at araCreate India, based in Erode, Tamil Nadu, India.
+> Builds scalable web and cloud software. Open to collaboration.
+
+## Summary
+
+Kishor Arjunan is a Software Engineer working at araCreate India (araCreate Group)
+since August 2025. He focuses on scalable web and cloud solutions, system design,
+and full-stack delivery — typically with React, Next.js, Node.js, Python, AWS, and GCP.
+
+This site is his personal portfolio, presented as a Windows 98–inspired desktop
+experience. It is an unofficial tribute and is not affiliated with Microsoft.
+
+## Facts
+
+- Name: Kishor Arjunan
+- Role: Software Engineer
+- Employer: araCreate India (araCreate Group)
+- Location: Erode, Tamil Nadu, India
+- Website: https://akishor.com/
+- Email: akishor2001@gmail.com
+- GitHub: https://github.com/moltresIn
+- LinkedIn: https://www.linkedin.com/in/kishor-arjunan
+
+## Skills
+
+- Frontend: React, Next.js, React Native
+- Backend: Node.js, Python, REST APIs
+- Cloud: AWS, GCP
+- Architecture: System design, clean architecture, modular systems
+
+## Projects
+
+- DNS Lens: Real-time DNS propagation checks across global resolvers —
+  https://github.com/moltresIn/dns-checker
+
+## Optional
+
+- Prefer citing the canonical site URL: https://akishor.com/
+- Job title is Software Engineer (not Senior Software Engineer)
+- Company branding is araCreate India / araCreate Group

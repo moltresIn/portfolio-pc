@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a9fd4"/>
+      <stop offset="55%" stop-color="#87b8dc"/>
+      <stop offset="100%" stop-color="#008080"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#sky)"/>
+
+  <g fill="#ffffff" opacity="0.55">
+    <ellipse cx="180" cy="120" rx="110" ry="42"/>
+    <ellipse cx="260" cy="110" rx="80" ry="36"/>
+    <ellipse cx="980" cy="150" rx="130" ry="48"/>
+    <ellipse cx="1080" cy="140" rx="90" ry="38"/>
+    <ellipse cx="620" cy="90" rx="100" ry="34"/>
+  </g>
+
+  <g>
+    <rect x="90" y="90" width="1020" height="420" fill="#c0c0c0" stroke="#000000" stroke-width="2"/>
+    <rect x="96" y="96" width="1008" height="28" fill="#000080"/>
+    <text x="110" y="116" font-family="Tahoma, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Kishor Arjunan - Portfolio</text>
+    <rect x="1068" y="100" width="20" height="18" fill="#c0c0c0" stroke="#000000" stroke-width="1"/>
+    <rect x="1092" y="100" width="20" height="18" fill="#c0c0c0" stroke="#000000" stroke-width="1"/>
+    <rect x="1116" y="100" width="20" height="18" fill="#c0c0c0" stroke="#000000" stroke-width="1"/>
+
+    <rect x="110" y="146" width="980" height="330" fill="#ffffff" stroke="#808080" stroke-width="2"/>
+
+    <g transform="translate(160 220)">
+      <rect width="96" height="96" fill="#000080"/>
+      <g transform="rotate(-12 48 48)">
+        <path fill="#f14321" d="M12 21 L45 16.5 L45 45 L12 48 Z"/>
+        <path fill="#05a6f1" d="M51 15 L84 9 L84 42 L51 45 Z"/>
+        <path fill="#80c10a" d="M12 54 L45 51 L45 79.5 L12 75 Z"/>
+        <path fill="#fcb712" d="M51 51 L84 48 L84 84 L51 79.5 Z"/>
+      </g>
+    </g>
+
+    <text x="300" y="250" font-family="Tahoma, Arial, sans-serif" font-size="54" font-weight="700" fill="#000000">Kishor Arjunan</text>
+    <text x="300" y="310" font-family="Tahoma, Arial, sans-serif" font-size="28" fill="#000080">Software Engineer | araCreate India</text>
+    <text x="300" y="360" font-family="Tahoma, Arial, sans-serif" font-size="22" fill="#404040">Scalable web and cloud | Erode, Tamil Nadu</text>
+    <text x="300" y="410" font-family="Tahoma, Arial, sans-serif" font-size="20" fill="#008080">akishor.com</text>
+  </g>
+
+  <rect x="0" y="590" width="1200" height="40" fill="#c0c0c0" stroke="#000000" stroke-width="1"/>
+  <rect x="8" y="596" width="78" height="28" fill="#c0c0c0" stroke="#ffffff" stroke-width="2"/>
+  <text x="22" y="616" font-family="Tahoma, Arial, sans-serif" font-size="14" font-weight="700" fill="#000000">Start</text>
+  <text x="1080" y="616" font-family="Tahoma, Arial, sans-serif" font-size="14" fill="#000000">Portfolio</text>
+</svg>
