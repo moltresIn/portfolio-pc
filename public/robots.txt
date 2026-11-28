@@ -26,4 +26,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://akishor.com/sitemap.xml
+Sitemap: https://os.akishor.com/sitemap.xml

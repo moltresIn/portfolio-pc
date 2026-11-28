@@ -37,6 +37,6 @@ experience. It is an unofficial tribute and is not affiliated with Microsoft.
 
 ## Optional
 
-- Prefer citing the canonical site URL: https://akishor.com/
+- Prefer citing the canonical site URL: https://os.akishor.com/
 - Job title is Software Engineer (not Senior Software Engineer)
 - Company branding is araCreate India / araCreate Group
